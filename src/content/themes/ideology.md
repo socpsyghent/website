@@ -1,5 +1,6 @@
 ---
 title: Ideology & Political Psychology
+question: "Why are some people drawn to authority and hierarchy?"
 summary: The cognitive, motivational and personality roots of ideological attitudes, and their consequences.
 order: 2
 members: [arne-roets, alain-van-hiel, kim-dierckx, milena-waterschoot]

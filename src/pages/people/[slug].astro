@@ -15,45 +15,39 @@ const { person } = Astro.props;
 const d = person.data;
 const { Content } = await render(person);
 const pubs = pubsFor(person.id);
-const shown = pubs.slice(0, 10);
+const shown = pubs.slice(0, 8);
 ---
-<Base title={d.name} description={`${d.name}, ${d.position} in the Social Psychology group at Ghent University.`}>
-  <section class="section">
-    <div class="container">
-      <p class="small"><a href={url('people')}>← All people</a></p>
-      <div class="profile">
-        <aside class="profile-side">
-          <Avatar name={d.name} photo={d.photo} size="lg" />
-          {d.interests.length > 0 && (
-            <ul class="tags tags--left" style="margin-top:1.25rem">{d.interests.map((i) => <li class="tag">{i}</li>)}</ul>
-          )}
-          <ul class="profile-links">
-            {d.email && <li><a href={`mailto:${d.email}`}>{d.email}</a></li>}
-            {d.website && <li><a href={d.website}>Personal website</a></li>}
-            {d.profile && <li><a href={d.profile}>UGent research profile</a></li>}
-            {d.orcid && <li><a href={`https://orcid.org/${d.orcid}`}>ORCID</a></li>}
-            {d.biblio && <li><a href={`https://biblio.ugent.be/person/${d.biblio}`}>Full bibliography (Biblio)</a></li>}
-          </ul>
-        </aside>
-        <div class="prose">
-          <span class="eyebrow">{d.position}</span>
-          <h1>{d.name}</h1>
-          {d.placeholder && (
-            <div class="notice">This profile text is a placeholder based on recent publications. {d.name.split(' ')[0]} can update it at any time.</div>
-          )}
-          <Content />
+<Base title={d.name} description={`${d.name}, ${d.position} in the Social Psychology lab at Ghent University.`}>
+  <div class="container">
+    <div class="profile">
+      <aside class="profile-side">
+        <Avatar name={d.name} photo={d.photo} />
+        <ul class="meta-list">
+          {d.email && <li><a href={`mailto:${d.email}`}>{d.email}</a></li>}
+          {d.website && <li><a href={d.website}>Personal website</a></li>}
+          {d.profile && <li><a href={d.profile}>UGent profile</a></li>}
+          {d.orcid && <li><a href={`https://orcid.org/${d.orcid}`}>ORCID</a></li>}
+          {d.biblio && <li><a href={`https://biblio.ugent.be/person/${d.biblio}`}>Full bibliography</a></li>}
+        </ul>
+      </aside>
+      <article class="profile-body">
+        <p class="label"><a href={url('people')} style="text-decoration:none">People</a> / {d.position}</p>
+        <h1>{d.name}</h1>
+        {d.interests.length > 0 && <p class="topics">{d.interests.join(' · ')}</p>}
+        {d.placeholder && (
+          <p class="notice">Placeholder text, drafted from recent publications. {d.name.split(' ')[0]} can rewrite it at any time.</p>
+        )}
+        <div class="bio"><Content /></div>
 
-          {shown.length > 0 && (
-            <>
-              <h2 style="margin-top:2.5rem">Recent publications</h2>
-              <ul class="pub-list">{shown.map((p) => <PubItem pub={p} />)}</ul>
-              {pubs.length > shown.length && (
-                <p style="margin-top:1rem"><a href={`${url('publications')}?member=${person.id}`}>All {pubs.length} publications →</a></p>
-              )}
-            </>
-          )}
-        </div>
-      </div>
+        {shown.length > 0 && (
+          <section style="margin-top:3rem">
+            <div class="section-head"><h2 style="font-size:2rem">Recent publications</h2>
+              {pubs.length > shown.length && <a class="label" href={`${url('publications')}?member=${person.id}`}>All {pubs.length} →</a>}
+            </div>
+            <ul class="pub-list pub-index">{shown.map((p) => <PubItem pub={p} yearInMargin />)}</ul>
+          </section>
+        )}
+      </article>
     </div>
-  </section>
+  </div>
 </Base>

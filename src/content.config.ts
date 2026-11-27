@@ -24,6 +24,7 @@ const themes = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/themes' }),
   schema: z.object({
     title: z.string(),
+    question: z.string().optional(), // the guiding question shown with the theme
     summary: z.string(),
     order: z.number().default(100),
     members: z.array(z.string()).default([]), // slugs of people files

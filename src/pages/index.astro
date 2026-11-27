@@ -2,79 +2,56 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import PubItem from '../components/PubItem.astro';
-import { SITE, url } from '../lib/site';
+import { url } from '../lib/site';
 import { publications } from '../lib/pubs';
 
 const themes = (await getCollection('themes')).sort((a, b) => a.data.order - b.data.order);
-const people = await getCollection('people');
 const recent = publications.filter((p) => p.type === 'journalArticle').slice(0, 6);
+const roman = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
 ---
 <Base>
-  <section class="hero">
-    <div class="container">
-      <span class="eyebrow">{SITE.university} · {SITE.department}</span>
-      <h1>Social Psychology Research Group</h1>
+  <section class="hero container">
+    <h1>How people <em>judge</em>, <em>trust</em> and <mark>treat one another</mark>.</h1>
+    <div class="hero-cols">
       <p class="lead">
-        We study how people think about, feel about and act towards one another: from prejudice and
-        ideology to democracy, justice and morality.
+        We are the Social Psychology lab at Ghent University. We study prejudice, ideology,
+        democracy, justice and morality, and we treat social behaviour as the product of both
+        context and the individual.
       </p>
-      <a class="btn btn--yellow" href={url('research')}>Our research</a>
-      <a class="btn btn--ghost" href={url('people')}>Meet the team</a>
+      <p class="muted">
+        Our work combines theory with societal relevance, and it is pluralistic in method:
+        experiments, vignette studies, large-scale and longitudinal surveys, interviews and
+        physiological measures, often in collaboration with political scientists, sociologists
+        and clinical psychologists.
+      </p>
     </div>
   </section>
 
-  <section class="section">
-    <div class="container two-col">
-      <div class="prose">
-        <span class="eyebrow">About the group</span>
-        <h2>Fundamental questions, societal relevance</h2>
-        <p>
-          The Social Psychology group at Ghent University combines theory-driven research with a strong
-          interest in societal and applied questions. We approach social behaviour as the product of
-          both <strong>context</strong> and <strong>individual differences</strong>, and we study it in the
-          lab, online and in the field.
-        </p>
-        <p>
-          The group is pluralistic in both topics and methods. Our work draws on experiments, vignette studies,
-          large-scale and longitudinal surveys, interviews and physiological measures, and we work with
-          colleagues from political science, sociology, clinical psychology and public administration.
-        </p>
-      </div>
-      <div class="card">
-        <h3>At a glance</h3>
-        <ul class="small" style="padding-left:1.1rem;margin:0">
-          <li><strong>{people.length}</strong> current members</li>
-          <li><strong>{themes.length}</strong> research themes</li>
-          <li><strong>{publications.length}</strong> publications since 2010</li>
-        </ul>
-      </div>
+  <section class="section container">
+    <div class="section-head">
+      <h2>Research</h2>
+      <a class="label" href={url('research')}>All themes →</a>
     </div>
-  </section>
-
-  <section class="section section--soft">
-    <div class="container">
-      <span class="eyebrow">Research themes</span>
-      <h2>What we work on</h2>
-      <div class="grid grid--3" style="margin-top:1.5rem">
-        {themes.map((t, i) => (
-          <a class="card theme-card" href={url(`research#${t.id}`)}>
-            <div class="theme-num">{String(i + 1).padStart(2, '0')}</div>
-            <h3>{t.data.title}</h3>
-            <p class="muted small" style="margin:0">{t.data.summary}</p>
+    <ol class="toc">
+      {themes.map((t, i) => (
+        <li>
+          <a href={url(`research#${t.id}`)}>
+            <span class="num">{roman[i]}.</span>
+            <span class="toc-title">{t.data.title}</span>
+            <span class="toc-q">{t.data.question ?? t.data.summary}</span>
           </a>
-        ))}
-      </div>
-    </div>
+        </li>
+      ))}
+    </ol>
   </section>
 
-  <section class="section">
-    <div class="container">
-      <span class="eyebrow">Recent publications</span>
-      <h2>Latest work</h2>
-      <ul class="pub-list">
-        {recent.map((p) => <PubItem pub={p} />)}
-      </ul>
-      <p style="margin-top:1.5rem"><a href={url('publications')}>All publications →</a></p>
+  <section class="section container">
+    <div class="section-head">
+      <h2>Recent papers</h2>
+      <a class="label" href={url('publications')}>All publications →</a>
     </div>
+    <ul class="pub-list pub-index">
+      {recent.map((p) => <PubItem pub={p} yearInMargin />)}
+    </ul>
   </section>
 </Base>

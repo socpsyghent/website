@@ -1,5 +1,6 @@
 ---
 title: Perceptions of Sexual Violence
+question: "Why are victims of sexual violence blamed?"
 summary: Victim blaming, consent perceptions and how to change harmful attitudes.
 order: 6
 members: [arne-roets, kim-dierckx, alain-van-hiel]

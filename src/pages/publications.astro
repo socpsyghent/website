@@ -10,42 +10,38 @@ const people = (await getCollection('people'))
 
 const years = [...new Set(publications.map((p) => p.year ?? 0))].sort((a, b) => b - a);
 ---
-<Base title="Publications" description="Publications of the Social Psychology group at Ghent University.">
-  <section class="page-head">
-    <div class="container">
-      <span class="eyebrow">Publications</span>
-      <h1>Publications</h1>
-      <p class="lead">
-        This list is generated automatically from <a href="https://biblio.ugent.be/">UGent Biblio</a>, Ghent University's
-        publication repository. Last updated {pubsUpdated}.
-      </p>
-    </div>
+<Base title="Publications" description="Publications of the Social Psychology lab at Ghent University.">
+  <section class="page-head container">
+    <span class="label label--accent">Publications</span>
+    <h1>Publications</h1>
+    <p class="lead">
+      Generated automatically from <a href="https://biblio.ugent.be/">Biblio</a>, Ghent University's
+      publication repository. Last updated {pubsUpdated}.
+    </p>
   </section>
 
-  <section class="section">
-    <div class="container">
-      <form class="filters" role="search" onsubmit="return false">
-        <label>Search
-          <input type="search" id="q" placeholder="Title, author or journal" />
-        </label>
-        <label>Lab member
-          <select id="member">
-            <option value="">Everyone</option>
-            {people.map((p) => <option value={p.id}>{p.data.name}</option>)}
-          </select>
-        </label>
-        <span class="count" id="count" aria-live="polite"></span>
-      </form>
+  <section class="container">
+    <form class="filters" role="search" onsubmit="return false">
+      <label><span class="label">Search</span>
+        <input type="search" id="q" placeholder="Title, author or journal" />
+      </label>
+      <label><span class="label">Lab member</span>
+        <select id="member">
+          <option value="">Everyone</option>
+          {people.map((p) => <option value={p.id}>{p.data.name}</option>)}
+        </select>
+      </label>
+      <span class="count" id="count" aria-live="polite"></span>
+    </form>
 
-      {years.map((y) => (
-        <div class="year-group" data-year={y}>
-          <h2 class="year-head">{y || 'Undated'}</h2>
-          <ul class="pub-list">
-            {publications.filter((p) => (p.year ?? 0) === y).map((p) => <PubItem pub={p} showYear={false} />)}
-          </ul>
-        </div>
-      ))}
-    </div>
+    {years.map((y) => (
+      <div class="year-group">
+        <h2 class="year-head">{y || '—'}</h2>
+        <ul class="pub-list">
+          {publications.filter((p) => (p.year ?? 0) === y).map((p) => <PubItem pub={p} showYear={false} />)}
+        </ul>
+      </div>
+    ))}
   </section>
 
   <script>

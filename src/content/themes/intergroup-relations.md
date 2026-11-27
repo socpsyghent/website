@@ -1,6 +1,7 @@
 ---
 title: Prejudice & Intergroup Relations
-summary: Why do people hold negative attitudes towards other groups, and what helps to reduce them?
+question: "When does contact between groups reduce prejudice?"
+summary: How contact, minority perspectives and allyship shape relations between groups.
 order: 1
 members: [alain-van-hiel, kim-dierckx, hilde-depauw, arne-roets]
 keywords: [prejudice, intergroup contact, secondary transfer, discrimination, intergroup, racism, minority, allyship, intercultural]

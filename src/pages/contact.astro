@@ -3,35 +3,31 @@ import Base from '../layouts/Base.astro';
 import { SITE } from '../lib/site';
 const mapQuery = encodeURIComponent(SITE.address.join(', '));
 ---
-<Base title="Contact" description="How to reach the Social Psychology group at Ghent University.">
-  <section class="page-head">
-    <div class="container">
-      <span class="eyebrow">Contact</span>
-      <h1>Get in touch</h1>
-      <p class="lead">For questions about a specific project, contact the researcher directly via their profile page.</p>
-    </div>
+<Base title="Contact" description="How to reach the Social Psychology lab at Ghent University.">
+  <section class="page-head container">
+    <span class="label label--accent">Contact</span>
+    <h1>Get in touch</h1>
+    <p class="lead">For questions about a specific project, contact the researcher directly through their profile page.</p>
   </section>
-  <section class="section">
-    <div class="container two-col">
-      <div>
-        <h2>Address</h2>
-        <p>
-          <strong>{SITE.fullName}</strong><br />
-          {SITE.department}<br />
-          {SITE.faculty}<br />
-          {SITE.university}<br />
-          {SITE.address.map((l) => (<>{l}<br /></>))}
-        </p>
-        {SITE.email && <p>Email: <a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>}
-        <p><a href={`https://www.openstreetmap.org/search?query=${mapQuery}`}>View on map →</a></p>
-      </div>
-      <div class="card">
-        <h3>Getting there</h3>
-        <p class="small muted" style="margin:0">
-          The Faculty of Psychology and Educational Sciences is located at the Dunant campus in Ghent,
-          a short walk from Gent-Sint-Pieters railway station.
-        </p>
-      </div>
+  <section class="section container two-col">
+    <div>
+      <p class="label">Address</p>
+      <address>
+        {SITE.fullName}<br />
+        {SITE.department}<br />
+        {SITE.faculty}<br />
+        {SITE.university}<br />
+        {SITE.address.map((l) => (<>{l}<br /></>))}
+      </address>
+      {SITE.email && <p style="margin-top:1rem">Email: <a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>}
+      <p style="margin-top:1rem"><a href={`https://www.openstreetmap.org/search?query=${mapQuery}`}>View on map →</a></p>
+    </div>
+    <div>
+      <p class="label">Getting there</p>
+      <p>
+        The Faculty of Psychology and Educational Sciences is on the Dunant campus in Ghent,
+        a short walk from Gent-Sint-Pieters railway station.
+      </p>
     </div>
   </section>
 </Base>

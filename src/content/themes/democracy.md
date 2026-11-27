@@ -1,5 +1,6 @@
 ---
 title: Democracy & Citizen Participation
+question: "Who do citizens want to make political decisions?"
 summary: How citizens and policymakers think about who should make political decisions, and how.
 order: 3
 members: [arne-roets, ruben-van-severen, milena-waterschoot]

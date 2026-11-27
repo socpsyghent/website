@@ -1,28 +1,33 @@
 ---
 import { url } from '../lib/site';
 import { formatAuthors, formatTitle, formatVenue, type Publication } from '../lib/pubs';
-interface Props { pub: Publication; showYear?: boolean }
-const { pub, showYear = true } = Astro.props;
+interface Props { pub: Publication; showYear?: boolean; yearInMargin?: boolean }
+const { pub, showYear = true, yearInMargin = false } = Astro.props;
 const venue = formatVenue(pub.venue);
 const link = pub.doi ? `https://doi.org/${pub.doi}` : pub.url;
 const typeLabel: Record<string, string> = { dissertation: 'PhD thesis', book: 'Book', bookChapter: 'Chapter', bookEditor: 'Edited book' };
 const authors = formatAuthors(pub.authors);
+const inPress = pub.status && pub.status !== 'published';
 ---
-<li class="pub" data-members={pub.members.join(' ')} data-year={pub.year ?? ''} data-search={(pub.title + ' ' + pub.authors.map((a) => a.name).join(' ') + ' ' + (pub.venue ?? '')).toLowerCase()}>
-  <a class="pub-title" href={link}>{formatTitle(pub.title)}</a>
-  {typeLabel[pub.type] && <span class="pub-type">{typeLabel[pub.type]}</span>}
-  <div class="pub-authors">
-    {authors.map((a, i) => (
-      <>
-        {a.member ? <a class="me" href={url(`people/${a.member}`)}>{a.name}</a> : <span>{a.name}</span>}
-        {i < authors.length - 1 ? ', ' : ''}
-      </>
-    ))}
-  </div>
-  <div class="pub-meta">
-    {showYear && pub.year && <span>{pub.year}{pub.status && pub.status !== 'published' ? ' (in press)' : ''}. </span>}
-    {venue && <em>{venue}</em>}
-    {pub.volume && <span>, {pub.volume}{pub.issue ? `(${pub.issue})` : ''}</span>}
-    {pub.pages && <span>, {pub.pages}</span>}
+<li class="pub" data-members={pub.members.join(' ')} data-search={(pub.title + ' ' + pub.authors.map((a) => a.name).join(' ') + ' ' + (pub.venue ?? '')).toLowerCase()}>
+  {yearInMargin && <span class="pub-year">{inPress ? 'In press' : pub.year}</span>}
+  <div>
+    <a class="pub-title" href={link}>{formatTitle(pub.title)}</a>
+    {typeLabel[pub.type] && <span class="pub-type">{typeLabel[pub.type]}</span>}
+    <div class="pub-authors">
+      {authors.map((a, i) => (
+        <>
+          {a.member ? <a class="me" href={url(`people/${a.member}`)}>{a.name}</a> : <span>{a.name}</span>}
+          {i < authors.length - 1 ? ', ' : ''}
+        </>
+      ))}
+    </div>
+    <div class="pub-meta">
+      {showYear && !yearInMargin && pub.year && <span>{pub.year}{inPress ? ', in press' : ''}. </span>}
+      {!showYear && inPress && <span>In press. </span>}
+      {venue && <em>{venue}</em>}
+      {pub.volume && <span>, {pub.volume}{pub.issue ? `(${pub.issue})` : ''}</span>}
+      {pub.pages && <span>, {pub.pages}</span>}
+    </div>
   </div>
 </li>

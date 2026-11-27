@@ -3,10 +3,9 @@ import Base from '../layouts/Base.astro';
 import { url } from '../lib/site';
 ---
 <Base title="Page not found">
-  <section class="section">
-    <div class="container prose">
-      <h1>Page not found</h1>
-      <p>The page you are looking for does not exist (anymore). Go back to the <a href={url()}>homepage</a>.</p>
-    </div>
+  <section class="page-head container">
+    <span class="label label--accent">404</span>
+    <h1>This page <em>does not exist</em>.</h1>
+    <p class="lead">It may have moved. Try the <a href={url()}>homepage</a>.</p>
   </section>
 </Base>

@@ -1,5 +1,6 @@
 ---
 title: Justice & Fairness
+question: "Why does being treated fairly matter so much?"
 summary: How perceptions of fair treatment shape trust, identification and cooperation.
 order: 4
 members: [alain-van-hiel, kim-dierckx, hilde-depauw]

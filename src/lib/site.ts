@@ -7,7 +7,7 @@ export const SITE = {
   faculty: 'Faculty of Psychology and Educational Sciences',
   address: ['Henri Dunantlaan 2', '9000 Ghent', 'Belgium'],
   email: '', // general contact address, e.g. 'socpsy@ugent.be' (leave empty to hide)
-  tagline: 'Studying social behaviour as a product of both context and the individual.',
+  tagline: 'How people judge, trust and treat one another: social psychology research at Ghent University.',
 };
 
 export const NAV = [

@@ -2,32 +2,25 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 
-const alumni = (await getCollection('alumni')).sort((a, b) => {
-  const last = (n: string) => n.split(' ').slice(-1)[0];
-  return last(a.data.name).localeCompare(last(b.data.name));
-});
+// Sort by surname, keeping Dutch prefixes ("Van", "De") as part of the surname.
+const surname = (n: string) => n.split(' ').slice(1).join(' ').toLowerCase();
+const alumni = (await getCollection('alumni')).sort((a, b) => surname(a.data.name).localeCompare(surname(b.data.name)));
 ---
-<Base title="Alumni" description="Former members of the Social Psychology group at Ghent University.">
-  <section class="page-head">
-    <div class="container">
-      <span class="eyebrow">Alumni</span>
-      <h1>Former members</h1>
-      <p class="lead">Over the years many researchers have been part of the group. We are proud of where they have gone since.</p>
-    </div>
+<Base title="Alumni" description="Former members of the Social Psychology lab at Ghent University.">
+  <section class="page-head container">
+    <span class="label label--accent">Alumni</span>
+    <h1>Former members</h1>
+    <p class="lead">Many researchers have been part of the lab over the years. These are some of them.</p>
   </section>
-  <section class="section">
-    <div class="container">
-      <ul class="alumni-list">
-        {alumni.map((a) => (
-          <li>
-            <strong>{a.data.link ? <a href={a.data.link}>{a.data.name}</a> : a.data.name}</strong>
-            <span class="muted small">
-              {[a.data.role, a.data.years].filter(Boolean).join(', ')}
-              {a.data.now && <><br />Now: {a.data.now}</>}
-            </span>
-          </li>
-        ))}
-      </ul>
-    </div>
+  <section class="section container">
+    <ul class="alumni-list">
+      {alumni.map((a) => (
+        <li>
+          <span class="alumni-name">{a.data.link ? <a href={a.data.link}>{a.data.name}</a> : a.data.name}</span>
+          <span class="label">{[a.data.role, a.data.years].filter(Boolean).join(' · ')}</span>
+          {a.data.now && <div class="muted small">Now: {a.data.now}</div>}
+        </li>
+      ))}
+    </ul>
   </section>
 </Base>
