@@ -1,0 +1,15 @@
+---
+import { url } from '../lib/site';
+interface Props { name: string; photo?: string; size?: 'md' | 'lg' }
+const { name, photo, size = 'md' } = Astro.props;
+const initials = name
+  .split(/[\s-]+/)
+  .filter((w) => w && w[0] === w[0].toUpperCase())
+  .map((w) => w[0])
+  .filter((_, i, a) => i === 0 || i === a.length - 1)
+  .join('');
+const cls = `avatar${size === 'lg' ? ' avatar--lg' : ''}`;
+---
+{photo
+  ? <img class={cls} src={url(`images/people/${photo}`)} alt={`Portrait of ${name}`} loading="lazy" />
+  : <div class={cls} aria-hidden="true">{initials}</div>}

@@ -1,0 +1,36 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PersonCard from '../../components/PersonCard.astro';
+import { ROLE_LABELS, ROLE_ORDER, url } from '../../lib/site';
+
+const people = (await getCollection('people')).sort(
+  (a, b) => a.data.order - b.data.order || a.data.name.localeCompare(b.data.name),
+);
+const groups = ROLE_ORDER.map((role) => ({ role, members: people.filter((p) => p.data.role === role) })).filter(
+  (g) => g.members.length > 0,
+);
+---
+<Base title="People" description="Members of the Social Psychology group at Ghent University.">
+  <section class="page-head">
+    <div class="container">
+      <span class="eyebrow">People</span>
+      <h1>Our team</h1>
+      <p class="lead">Faculty, postdoctoral researchers and PhD students. Looking for former members? See our <a href={url('alumni')}>alumni</a>.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      {groups.map((g) => (
+        <div class="role-group">
+          <h2>{ROLE_LABELS[g.role]}</h2>
+          <div class="grid grid--people">
+            {g.members.map((p) => (
+              <PersonCard slug={p.id} name={p.data.name} position={p.data.position} photo={p.data.photo} interests={p.data.interests} />
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+</Base>

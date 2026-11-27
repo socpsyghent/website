@@ -1,0 +1,14 @@
+---
+import Avatar from './Avatar.astro';
+import { url } from '../lib/site';
+interface Props { slug: string; name: string; position: string; photo?: string; interests?: string[] }
+const { slug, name, position, photo, interests = [] } = Astro.props;
+---
+<a class="card person-card" href={url(`people/${slug}`)}>
+  <Avatar name={name} photo={photo} />
+  <h3>{name}</h3>
+  <div class="position">{position}</div>
+  {interests.length > 0 && (
+    <ul class="tags">{interests.slice(0, 3).map((i) => <li class="tag">{i}</li>)}</ul>
+  )}
+</a>

@@ -1,0 +1,33 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+
+const alumni = (await getCollection('alumni')).sort((a, b) => {
+  const last = (n: string) => n.split(' ').slice(-1)[0];
+  return last(a.data.name).localeCompare(last(b.data.name));
+});
+---
+<Base title="Alumni" description="Former members of the Social Psychology group at Ghent University.">
+  <section class="page-head">
+    <div class="container">
+      <span class="eyebrow">Alumni</span>
+      <h1>Former members</h1>
+      <p class="lead">Over the years many researchers have been part of the group. We are proud of where they have gone since.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <ul class="alumni-list">
+        {alumni.map((a) => (
+          <li>
+            <strong>{a.data.link ? <a href={a.data.link}>{a.data.name}</a> : a.data.name}</strong>
+            <span class="muted small">
+              {[a.data.role, a.data.years].filter(Boolean).join(', ')}
+              {a.data.now && <><br />Now: {a.data.now}</>}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,31 @@
+# Former lab members.
+# Add one entry per person. Only `id` and `name` are required.
+#   id:    unique, lowercase, no spaces
+#   role:  role while in the lab (e.g. "PhD student", "Postdoctoral researcher")
+#   years: period in the lab (e.g. "2016–2021")
+#   now:   current position (optional)
+#   link:  personal or institutional web page (optional)
+
+- id: david-de-cremer
+  name: David De Cremer
+  role: Professor
+
+- id: jasper-van-assche
+  name: Jasper Van Assche
+  role: Postdoctoral researcher
+
+- id: tessa-haesevoets
+  name: Tessa Haesevoets
+  role: Postdoctoral researcher
+
+- id: jonas-de-keersmaecker
+  name: Jonas De keersmaecker
+  role: Postdoctoral researcher
+
+- id: barbara-valcke
+  name: Barbara Valcke
+  role: Postdoctoral researcher
+
+- id: tassilo-tissot
+  name: Tassilo Tissot
+  role: PhD student

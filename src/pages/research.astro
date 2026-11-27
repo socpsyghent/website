@@ -1,0 +1,53 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PubItem from '../components/PubItem.astro';
+import { url } from '../lib/site';
+import { pubsForTheme } from '../lib/pubs';
+
+const themes = (await getCollection('themes')).sort((a, b) => a.data.order - b.data.order);
+const people = new Map((await getCollection('people')).map((p) => [p.id, p.data.name]));
+const rendered = await Promise.all(themes.map(async (t) => ({ t, Content: (await render(t)).Content })));
+---
+<Base title="Research" description="Research themes of the Social Psychology group at Ghent University.">
+  <section class="page-head">
+    <div class="container">
+      <span class="eyebrow">Research</span>
+      <h1>Research themes</h1>
+      <p class="lead">Our work is organised around a number of connected themes. Most projects span more than one.</p>
+      <ul class="member-chips" style="margin-top:1.25rem">
+        {themes.map((t) => <li><a href={`#${t.id}`}>{t.data.title}</a></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <div class="container">
+    {rendered.map(({ t, Content }) => (
+      <section class="theme-block" id={t.id}>
+        <div class="two-col">
+          <div class="prose">
+            <h2>{t.data.title}</h2>
+            <p class="lead" style="font-size:1.08rem">{t.data.summary}</p>
+            <Content />
+            {t.data.members.length > 0 && (
+              <>
+                <h3 style="font-size:1rem;margin-top:1.5rem">People</h3>
+                <ul class="member-chips">
+                  {t.data.members.filter((m) => people.has(m)).map((m) => (
+                    <li><a href={url(`people/${m}`)}>{people.get(m)}</a></li>
+                  ))}
+                </ul>
+              </>
+            )}
+          </div>
+          <div>
+            <h3 style="font-size:1rem">Selected recent papers</h3>
+            <ul class="pub-list small">
+              {pubsForTheme(t.data.keywords, 4).map((p) => <PubItem pub={p} />)}
+            </ul>
+          </div>
+        </div>
+      </section>
+    ))}
+  </div>
+</Base>

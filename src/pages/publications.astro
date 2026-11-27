@@ -1,0 +1,82 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PubItem from '../components/PubItem.astro';
+import { publications, pubsUpdated } from '../lib/pubs';
+
+const people = (await getCollection('people'))
+  .filter((p) => p.data.biblio)
+  .sort((a, b) => a.data.name.localeCompare(b.data.name));
+
+const years = [...new Set(publications.map((p) => p.year ?? 0))].sort((a, b) => b - a);
+---
+<Base title="Publications" description="Publications of the Social Psychology group at Ghent University.">
+  <section class="page-head">
+    <div class="container">
+      <span class="eyebrow">Publications</span>
+      <h1>Publications</h1>
+      <p class="lead">
+        This list is generated automatically from <a href="https://biblio.ugent.be/">UGent Biblio</a>, Ghent University's
+        publication repository. Last updated {pubsUpdated}.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <form class="filters" role="search" onsubmit="return false">
+        <label>Search
+          <input type="search" id="q" placeholder="Title, author or journal" />
+        </label>
+        <label>Lab member
+          <select id="member">
+            <option value="">Everyone</option>
+            {people.map((p) => <option value={p.id}>{p.data.name}</option>)}
+          </select>
+        </label>
+        <span class="count" id="count" aria-live="polite"></span>
+      </form>
+
+      {years.map((y) => (
+        <div class="year-group" data-year={y}>
+          <h2 class="year-head">{y || 'Undated'}</h2>
+          <ul class="pub-list">
+            {publications.filter((p) => (p.year ?? 0) === y).map((p) => <PubItem pub={p} showYear={false} />)}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <script>
+    const q = document.getElementById('q') as HTMLInputElement;
+    const member = document.getElementById('member') as HTMLSelectElement;
+    const count = document.getElementById('count')!;
+    const items = [...document.querySelectorAll<HTMLElement>('.pub')];
+    const groups = [...document.querySelectorAll<HTMLElement>('.year-group')];
+
+    const params = new URLSearchParams(location.search);
+    if (params.get('member')) member.value = params.get('member')!;
+    if (params.get('q')) q.value = params.get('q')!;
+
+    function apply() {
+      const term = q.value.trim().toLowerCase();
+      const m = member.value;
+      let n = 0;
+      for (const el of items) {
+        const ok = (!m || el.dataset.members!.split(' ').includes(m)) && (!term || el.dataset.search!.includes(term));
+        el.hidden = !ok;
+        if (ok) n++;
+      }
+      for (const g of groups) g.hidden = !g.querySelector('.pub:not([hidden])');
+      count.textContent = `${n} publication${n === 1 ? '' : 's'}`;
+      const p = new URLSearchParams();
+      if (m) p.set('member', m);
+      if (term) p.set('q', term);
+      history.replaceState(null, '', p.toString() ? `?${p}` : location.pathname);
+    }
+    q.addEventListener('input', apply);
+    member.addEventListener('change', apply);
+    apply();
+  </script>
+</Base>
