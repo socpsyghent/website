@@ -1,11 +1,20 @@
-name: Build & deploy to GitHub Pages
+name: Build site
+
+# The site is NOT published automatically.
+# Every push (and a weekly run) only refreshes publications and checks that the site builds.
+# Publishing is a deliberate, manual step: Actions -> "Build site" -> Run workflow -> publish = true.
+# (Requires GitHub Pages to be enabled first: Settings -> Pages -> Source: GitHub Actions.)
 
 on:
   push:
-    branches: [main]
   schedule:
     - cron: '0 4 * * 1' # every Monday 04:00 UTC: refresh publications from Biblio
   workflow_dispatch:
+    inputs:
+      publish:
+        description: 'Publish the site to GitHub Pages (only after sign-off)'
+        type: boolean
+        default: false
 
 permissions:
   contents: write   # to commit the refreshed publications.json
@@ -13,7 +22,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
+  group: build-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -28,10 +37,12 @@ jobs:
       - run: npm ci
 
       - name: Refresh publications from Biblio
+        if: github.ref == 'refs/heads/main'
         run: npm run fetch-pubs
         continue-on-error: true # if Biblio is down, build with the last saved list
 
       - name: Commit refreshed publications
+        if: github.ref == 'refs/heads/main'
         run: |
           if ! git diff --quiet src/data/publications.json; then
             git config user.name "github-actions[bot]"
@@ -42,6 +53,7 @@ jobs:
           fi
 
       - id: pages
+        if: inputs.publish
         uses: actions/configure-pages@v5
 
       - name: Build site
@@ -51,10 +63,12 @@ jobs:
           BASE: ${{ steps.pages.outputs.base_path }}
 
       - uses: actions/upload-pages-artifact@v3
+        if: inputs.publish
         with:
           path: dist
 
   deploy:
+    if: inputs.publish
     needs: build
     runs-on: ubuntu-latest
     environment:
