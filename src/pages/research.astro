@@ -14,7 +14,7 @@ const roman = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
   <section class="page-head container">
     <span class="label label--accent">Research</span>
     <h1>What we study</h1>
-    <p class="lead">Our work is organised around six connected themes. Most projects span more than one.</p>
+    <p class="lead">Our work is organised around a set of connected themes. Most projects span more than one.</p>
     <ul class="toc-inline">
       {themes.map((t, i) => <li><a href={`#${t.id}`}><span>{roman[i]}</span>{t.data.title}</a></li>)}
     </ul>
