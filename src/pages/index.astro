@@ -1,13 +1,5 @@
 ---
-import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import PubItem from '../components/PubItem.astro';
-import { url } from '../lib/site';
-import { publications } from '../lib/pubs';
-
-const themes = (await getCollection('themes')).sort((a, b) => a.data.order - b.data.order);
-const recent = publications.filter((p) => p.type === 'journalArticle').slice(0, 6);
-const roman = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
 ---
 <Base>
   <section class="hero container">
@@ -25,33 +17,5 @@ const roman = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
         and clinical psychologists.
       </p>
     </div>
-  </section>
-
-  <section class="section container">
-    <div class="section-head">
-      <h2>Research</h2>
-      <a class="label" href={url('research')}>All themes →</a>
-    </div>
-    <ol class="toc">
-      {themes.map((t, i) => (
-        <li>
-          <a href={url(`research#${t.id}`)}>
-            <span class="num">{roman[i]}.</span>
-            <span class="toc-title">{t.data.title}</span>
-            <span class="toc-q">{t.data.question ?? t.data.summary}</span>
-          </a>
-        </li>
-      ))}
-    </ol>
-  </section>
-
-  <section class="section container">
-    <div class="section-head">
-      <h2>Recent papers</h2>
-      <a class="label" href={url('publications')}>All publications →</a>
-    </div>
-    <ul class="pub-list pub-index">
-      {recent.map((p) => <PubItem pub={p} yearInMargin />)}
-    </ul>
   </section>
 </Base>
