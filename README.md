@@ -59,6 +59,11 @@ npm run build      # build the static site into dist/
 
 ## Deployment
 
-The workflow `.github/workflows/deploy.yml` builds and publishes the site to GitHub Pages. To enable it: in the GitHub repository, open **Settings → Pages** and set **Source** to **GitHub Actions**.
+**The site is not published yet** (awaiting faculty sign-off). The workflow `.github/workflows/deploy.yml` only checks that the site builds on every push, and refreshes publications weekly. It never publishes on its own.
 
-For a custom domain later: add it under Settings → Pages. The workflow picks up the correct base URL automatically.
+To publish once approved:
+
+1. In the repository, open **Settings → Pages** and set **Source** to **GitHub Actions**.
+2. Open **Actions → Build site → Run workflow**, tick **publish**, and run it.
+
+The site then appears at `https://socpsyghent.github.io/website/`. For the shorter address `https://socpsyghent.github.io`, rename the repository to `socpsyghent.github.io` first. For a custom domain, add it under Settings → Pages. The workflow picks up the correct base URL automatically.
