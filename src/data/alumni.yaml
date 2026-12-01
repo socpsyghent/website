@@ -4,7 +4,7 @@
 #   role:  role while in the lab (e.g. "PhD student", "Postdoctoral researcher")
 #   years: period in the lab (e.g. "2016–2021")
 #   now:   current position (optional)
-#   link:  personal or institutional web page (optional)
+#   link:  web page for their current position (optional; linked from "now")
 
 - id: david-de-cremer
   name: David De Cremer
@@ -13,14 +13,20 @@
 - id: jasper-van-assche
   name: Jasper Van Assche
   role: Postdoctoral researcher
+  now: Professor, Université libre de Bruxelles
+  link: https://cescup.ulb.be/member/jasper-van-assche/
 
 - id: tessa-haesevoets
   name: Tessa Haesevoets
   role: Postdoctoral researcher
+  now: Assistant Professor, Department of Public Governance and Management, Ghent University
+  link: https://research.ugent.be/web/person/tessa-haesevoets-0/en
 
 - id: jonas-de-keersmaecker
   name: Jonas De keersmaecker
   role: Postdoctoral researcher
+  now: Assistant Professor, IE University, Madrid
+  link: https://www.ie.edu/university/about/faculty/jonas-de-keersmaecker/
 
 - id: barbara-valcke
   name: Barbara Valcke
@@ -29,3 +35,4 @@
 - id: tassilo-tissot
   name: Tassilo Tissot
   role: PhD student
+  now: Postdoctoral researcher, Hong Kong

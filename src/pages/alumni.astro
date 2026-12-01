@@ -16,9 +16,10 @@ const alumni = (await getCollection('alumni')).sort((a, b) => surname(a.data.nam
     <ul class="alumni-list">
       {alumni.map((a) => (
         <li>
-          <span class="alumni-name">{a.data.link ? <a href={a.data.link}>{a.data.name}</a> : a.data.name}</span>
+          <span class="alumni-name">{a.data.name}</span>
           <span class="label">{[a.data.role, a.data.years].filter(Boolean).join(' · ')}</span>
-          {a.data.now && <div class="muted small">Now: {a.data.now}</div>}
+          {a.data.now && <div class="muted small">Now: {a.data.link ? <a href={a.data.link}>{a.data.now}</a> : a.data.now}</div>}
+          {!a.data.now && a.data.link && <div class="muted small"><a href={a.data.link}>Profile</a></div>}
         </li>
       ))}
     </ul>
