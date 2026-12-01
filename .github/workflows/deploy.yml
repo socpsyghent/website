@@ -43,13 +43,14 @@ jobs:
 
       - name: Commit refreshed publications
         if: github.ref == 'refs/heads/main'
+        continue-on-error: true # a parallel run may have pushed first; the build still uses the fresh list
         run: |
           if ! git diff --quiet src/data/publications.json; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add src/data/publications.json
             git commit -m "Update publications from Biblio"
-            git push
+            git pull --rebase -X theirs origin main && git push
           fi
 
       - id: pages
