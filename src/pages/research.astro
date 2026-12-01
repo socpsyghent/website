@@ -2,11 +2,9 @@
 import { getCollection, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import PubItem from '../components/PubItem.astro';
-import { url } from '../lib/site';
 import { pubsForTheme } from '../lib/pubs';
 
 const themes = (await getCollection('themes')).sort((a, b) => a.data.order - b.data.order);
-const people = new Map((await getCollection('people')).map((p) => [p.id, p.data.name]));
 const rendered = await Promise.all(themes.map(async (t) => ({ t, Content: (await render(t)).Content })));
 const roman = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
 ---
@@ -21,35 +19,21 @@ const roman = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
   </section>
 
   <div class="container">
-    {rendered.map(({ t, Content }, i) => {
-      const members = t.data.members.filter((m) => people.has(m));
-      return (
+    {rendered.map(({ t, Content }, i) => (
         <section class="theme" id={t.id}>
           <div class="theme-num">{roman[i]}</div>
           <div class="theme-body">
             <h2>{t.data.title}</h2>
             {t.data.question && <p class="theme-q">{t.data.question}</p>}
             <Content />
-            {members.length > 0 && (
-              <p class="theme-people">
-                <span class="label">People&nbsp;&nbsp;</span>
-                {members.map((m, j) => (
-                  <>
-                    <a href={url(`people/${m}`)}>{people.get(m)}</a>
-                    {j < members.length - 1 ? ', ' : ''}
-                  </>
-                ))}
-              </p>
-            )}
           </div>
           <aside class="theme-aside">
             <span class="label">Selected papers</span>
             <ul class="pub-list">
-              {pubsForTheme(t.data.keywords, 3).map((p) => <PubItem pub={p} />)}
+              {pubsForTheme(t.data.keywords, 2).map((p) => <PubItem pub={p} />)}
             </ul>
           </aside>
         </section>
-      );
-    })}
+    ))}
   </div>
 </Base>

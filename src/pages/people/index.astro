@@ -23,7 +23,7 @@ const groups = ROLE_ORDER.map((role) => ({ role, members: people.filter((p) => p
         <h2>{ROLE_LABELS[g.role]}</h2>
         <div class="people-grid">
           {g.members.map((p) => (
-            <PersonCard slug={p.id} name={p.data.name} position={p.data.position} photo={p.data.photo} interests={p.data.interests} />
+            <PersonCard slug={p.id} name={p.data.name} position={p.data.position} photo={p.data.photo} />
           ))}
         </div>
       </div>

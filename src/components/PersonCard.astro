@@ -1,12 +1,11 @@
 ---
 import Avatar from './Avatar.astro';
 import { url } from '../lib/site';
-interface Props { slug: string; name: string; position: string; photo?: string; interests?: string[] }
-const { slug, name, position, photo, interests = [] } = Astro.props;
+interface Props { slug: string; name: string; position: string; photo?: string }
+const { slug, name, position, photo } = Astro.props;
 ---
 <a class="person" href={url(`people/${slug}`)}>
   <Avatar name={name} photo={photo} />
   <span class="person-name">{name}</span>
   <span class="label">{position}</span>
-  {interests.length > 0 && <div class="person-topics">{interests.slice(0, 3).join(' · ')}</div>}
 </a>

@@ -1,7 +1,7 @@
 ---
 name: Hilde Depauw
 role: postdoc
-position: Postdoctoral Researcher
+position: BOF Junior Postdoctoral Researcher
 order: 12
 orcid: 0000-0003-2541-2039
 biblio: "802003155566"
