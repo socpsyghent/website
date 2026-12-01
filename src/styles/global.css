@@ -207,3 +207,9 @@ address { font-style: normal; font-size: 1.25rem; line-height: 1.5; }
 
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .skip:focus { position: static; width: auto; height: auto; clip: auto; }
+
+/* Draft banner (shown while SITE.draft is true) */
+.draft-banner { background: var(--ink); color: var(--paper); font-family: var(--mono); font-size: 0.8rem; line-height: 1.5; padding-block: 0.6rem; }
+.draft-banner strong { color: var(--mark); font-weight: 600; }
+.draft-banner a { color: var(--paper); text-decoration: underline; text-underline-offset: 2px; }
+.draft-banner a:hover { color: var(--mark); }
