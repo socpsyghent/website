@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30",
+ "updated": "2026-12-01",
  "publications": [
   {
    "id": "01M87EB0A6WBDJS1DG8E0E76TT",
@@ -84,6 +84,48 @@
    "url": "https://biblio.ugent.be/publication/01KHKFH3NGT60SZYAE57XP5GS8",
    "members": [
     "alain-van-hiel"
+   ]
+  },
+  {
+   "id": "01JSHC5H4F1VKK6VWWBPPE0T9W",
+   "year": 2026,
+   "type": "journalArticle",
+   "title": "A time and a place for art perception",
+   "authors": [
+    {
+     "name": "Christopher Linden"
+    },
+    {
+     "name": "Xinyi Xu",
+     "member": "xinyi-xu"
+    },
+    {
+     "name": "Johan Wagemans"
+    }
+   ],
+   "venue": "PSYCHOLOGY OF AESTHETICS CREATIVITY AND THE ARTS",
+   "volume": "20",
+   "issue": "6",
+   "pages": "1434–1451",
+   "doi": "10.1037/aca0000763",
+   "status": "published",
+   "keywords": [
+    "empirical aesthetics",
+    "mobile eye-tracking",
+    "art perception",
+    "museum studies",
+    "EXPERIENCE",
+    "AESTHETICS",
+    "PICTORIAL",
+    "PLEASURE",
+    "CONTEXT",
+    "TITLES",
+    "STYLE",
+    "MODEL"
+   ],
+   "url": "https://biblio.ugent.be/publication/01JSHC5H4F1VKK6VWWBPPE0T9W",
+   "members": [
+    "xinyi-xu"
    ]
   },
   {
@@ -976,46 +1018,6 @@
    "url": "https://biblio.ugent.be/publication/01KPZNHZG88VHD05WVD2ADGHCP",
    "members": [
     "alain-van-hiel"
-   ]
-  },
-  {
-   "id": "01JSHC5H4F1VKK6VWWBPPE0T9W",
-   "year": 2025,
-   "type": "journalArticle",
-   "title": "A time and a place for art perception",
-   "authors": [
-    {
-     "name": "Christopher Linden"
-    },
-    {
-     "name": "Xinyi Xu",
-     "member": "xinyi-xu"
-    },
-    {
-     "name": "Johan Wagemans"
-    }
-   ],
-   "venue": "PSYCHOLOGY OF AESTHETICS CREATIVITY AND THE ARTS",
-   "pages": "",
-   "doi": "10.1037/aca0000763",
-   "status": "inpress",
-   "keywords": [
-    "empirical aesthetics",
-    "mobile eye-tracking",
-    "art perception",
-    "museum studies",
-    "EXPERIENCE",
-    "AESTHETICS",
-    "PICTORIAL",
-    "PLEASURE",
-    "CONTEXT",
-    "TITLES",
-    "STYLE",
-    "MODEL"
-   ],
-   "url": "https://biblio.ugent.be/publication/01JSHC5H4F1VKK6VWWBPPE0T9W",
-   "members": [
-    "xinyi-xu"
    ]
   },
   {
