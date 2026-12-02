@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01",
+ "updated": "2026-12-02",
  "publications": [
   {
    "id": "01M87EB0A6WBDJS1DG8E0E76TT",
@@ -639,6 +639,35 @@
    "url": "https://biblio.ugent.be/publication/01KEH2DR353J5JV9CE8A3X13V6",
    "members": [
     "alain-van-hiel"
+   ]
+  },
+  {
+   "id": "01M8VFG5G2Z5SSVEPW3XEQWRZF",
+   "year": 2026,
+   "type": "journalArticle",
+   "title": "The Dual Role of Childhood Callous–Unemotional Traits in the Development of Triarchic Psychopathy: Early Risk Markers and Amplifiers of Stability",
+   "authors": [
+    {
+     "name": "Marie-Céline Gouwy"
+    },
+    {
+     "name": "Arne Roets",
+     "member": "arne-roets"
+    },
+    {
+     "name": "Victoria Talwar"
+    },
+    {
+     "name": "Barbara De Clercq"
+    }
+   ],
+   "venue": "Criminal Justice and Behavior",
+   "doi": "10.1177/00938548261497176",
+   "status": "published",
+   "keywords": [],
+   "url": "https://biblio.ugent.be/publication/01M8VFG5G2Z5SSVEPW3XEQWRZF",
+   "members": [
+    "arne-roets"
    ]
   },
   {
