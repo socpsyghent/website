@@ -5,6 +5,14 @@ import PubItem from '../components/PubItem.astro';
 import { pubsForTheme } from '../lib/pubs';
 
 const themes = (await getCollection('themes')).sort((a, b) => a.data.order - b.data.order);
+const alumniNames = (await getCollection('alumni')).map((a) => a.data.name);
+// Pick papers theme by theme, in page order, so no paper is shown under two themes.
+const shown = new Set<string>();
+const papersFor = new Map(themes.map((t) => {
+  const picks = pubsForTheme(t.data.keywords, 2, alumniNames, shown);
+  picks.forEach((p) => shown.add(p.id));
+  return [t.id, picks];
+}));
 const rendered = await Promise.all(themes.map(async (t) => ({ t, Content: (await render(t)).Content })));
 const roman = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
 ---
@@ -30,7 +38,7 @@ const roman = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
           <aside class="theme-aside">
             <span class="label">Selected papers</span>
             <ul class="pub-list">
-              {pubsForTheme(t.data.keywords, 2).map((p) => <PubItem pub={p} />)}
+              {(papersFor.get(t.id) ?? []).map((p) => <PubItem pub={p} />)}
             </ul>
           </aside>
         </section>

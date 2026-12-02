@@ -25,11 +25,23 @@ export function pubsFor(slug: string): Publication[] {
   return publications.filter((p) => p.members.includes(slug));
 }
 
-/** Pick recent publications whose title/keywords match any of the theme keywords. */
-export function pubsForTheme(keywords: string[], limit = 4): Publication[] {
+const normName = (s: string) =>
+  s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z]/g, '');
+
+/**
+ * Pick recent journal articles whose title/keywords match any of the theme keywords,
+ * keeping only papers whose first author is a current member or one of `alumniNames`.
+ * Papers whose id is in `exclude` are skipped (so themes don't repeat each other).
+ */
+export function pubsForTheme(keywords: string[], limit = 4, alumniNames: string[] = [], exclude: Set<string> = new Set()): Publication[] {
   const kws = keywords.map((k) => k.toLowerCase());
+  const alumni = new Set(alumniNames.map(normName));
   return publications
-    .filter((p) => p.type === 'journalArticle')
+    .filter((p) => p.type === 'journalArticle' && !exclude.has(p.id))
+    .filter((p) => {
+      const first = p.authors[0];
+      return !!first && (!!first.member || alumni.has(normName(first.name)));
+    })
     .filter((p) => {
       const hay = (p.title + ' ' + p.keywords.join(' ')).toLowerCase();
       return kws.some((k) => hay.includes(k));
