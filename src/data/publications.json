@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02",
+ "updated": "2026-12-07",
  "publications": [
   {
    "id": "01M87EB0A6WBDJS1DG8E0E76TT",
@@ -474,6 +474,57 @@
    ]
   },
   {
+   "id": "01M8XVATDQXTFX4RC33ZVHP3QV",
+   "year": 2026,
+   "type": "journalArticle",
+   "title": "Multi-actor dataset on local participatory democracy in Flanders (Belgium) assessing attitudes of citizens, politicians, civil servants and civil society actors",
+   "authors": [
+    {
+     "name": "Arne Roets",
+     "member": "arne-roets"
+    },
+    {
+     "name": "Bram Verschuere"
+    },
+    {
+     "name": "Kristof Steyvers"
+    },
+    {
+     "name": "Bram Wauters"
+    },
+    {
+     "name": "Ruben Van Severen",
+     "member": "ruben-van-severen"
+    },
+    {
+     "name": "Willem Goutry"
+    },
+    {
+     "name": "Liese Berkvens"
+    },
+    {
+     "name": "Nina De Smedt"
+    },
+    {
+     "name": "Gilles Pittoors"
+    },
+    {
+     "name": "Tessa Haesevoets"
+    }
+   ],
+   "venue": "Data in Brief",
+   "volume": "69",
+   "pages": "113466",
+   "doi": "10.1016/j.dib.2026.113466",
+   "status": "published",
+   "keywords": [],
+   "url": "https://biblio.ugent.be/publication/01M8XVATDQXTFX4RC33ZVHP3QV",
+   "members": [
+    "arne-roets",
+    "ruben-van-severen"
+   ]
+  },
+  {
    "id": "01JP01PJKFCWY741TC8MMTRAEE",
    "year": 2026,
    "type": "journalArticle",
@@ -648,7 +699,8 @@
    "title": "The Dual Role of Childhood Callous–Unemotional Traits in the Development of Triarchic Psychopathy: Early Risk Markers and Amplifiers of Stability",
    "authors": [
     {
-     "name": "Marie-Céline Gouwy"
+     "name": "Marie-Céline Gouwy",
+     "member": "marie-celine-gouwy"
     },
     {
      "name": "Arne Roets",
@@ -661,13 +713,14 @@
      "name": "Barbara De Clercq"
     }
    ],
-   "venue": "Criminal Justice and Behavior",
+   "venue": "CRIMINAL JUSTICE AND BEHAVIOR",
    "doi": "10.1177/00938548261497176",
    "status": "published",
    "keywords": [],
    "url": "https://biblio.ugent.be/publication/01M8VFG5G2Z5SSVEPW3XEQWRZF",
    "members": [
-    "arne-roets"
+    "arne-roets",
+    "marie-celine-gouwy"
    ]
   },
   {
