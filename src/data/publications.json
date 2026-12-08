@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07",
+ "updated": "2026-12-08",
  "publications": [
   {
    "id": "01M87EB0A6WBDJS1DG8E0E76TT",
@@ -714,9 +714,25 @@
     }
    ],
    "venue": "CRIMINAL JUSTICE AND BEHAVIOR",
+   "pages": "1–21",
    "doi": "10.1177/00938548261497176",
-   "status": "published",
-   "keywords": [],
+   "status": "inpress",
+   "keywords": [
+    "Callous-Unemotional traits",
+    "triarchic model of psychopathy",
+    "longitudinal development",
+    "Alternative Model of Personality Disorders",
+    "ANTISOCIAL PERSONALITY-DISORDER",
+    "CONSTRUCT-VALIDITY",
+    "CONDUCT DISORDER",
+    "FIT INDEXES",
+    "DSM-5",
+    "MODEL",
+    "ASSOCIATIONS",
+    "COVARIANCE",
+    "VALIDATION",
+    "COMMUNITY"
+   ],
    "url": "https://biblio.ugent.be/publication/01M8VFG5G2Z5SSVEPW3XEQWRZF",
    "members": [
     "arne-roets",
