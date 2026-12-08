@@ -3,6 +3,7 @@ name: Ruben Van Severen
 role: postdoc
 position: Postdoctoral Researcher
 order: 13
+photo: ruben-van-severen.jpg
 orcid: 0000-0003-1642-0029
 biblio: "802003829617"
 profile: https://research.ugent.be/web/person/ruben-van-severen-1/en
