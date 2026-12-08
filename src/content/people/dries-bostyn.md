@@ -3,6 +3,7 @@ name: Dries Bostyn
 role: postdoc
 position: Postdoctoral Researcher
 order: 10
+photo: dries-bostyn.jpg
 orcid: 0000-0001-9994-4615
 biblio: "802001633777"
 profile: https://research.ugent.be/web/person/dries-bostyn-0/en
